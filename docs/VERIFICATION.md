@@ -30,6 +30,10 @@ Regression sensitivity (manual negative control): R2 +3 %, ΔVT +0.5 mV, or SK C
 
 `matlab/*.m` recompute gain, −3 dB point, 500 kHz attenuation, DNL/INL, missing codes, SNR/SINAD/THD/ENOB from the exported CSVs. In GNU Octave 8.4.0 the differences from Python are ≤ 1.3e-10 (dynamic) and exactly 0 for the rest. **Executed in Octave, not MATLAB.** Because the same algorithms are re-implemented, this validates the CSV export and the implementation, not the methods themselves (those are validated against theory above).
 
+## ngspice version dependence (found by CI)
+
+The committed numbers and the golden file come from **ngspice 42**. GitHub's CI runner and Streamlit Cloud install **ngspice 44.2**. Everything deterministic (gain, bandwidth, offset, linear range, phase margin, all transient results) agrees within the regression tolerances, but **noise differs**: on 44.2 the level-1 flicker term from my KF coefficient is not applied, so input noise at 1 kHz is 16 nV/√Hz (white floor) instead of 49 nV/√Hz and output noise is 32.0 instead of 39.7 µVrms (still PASS against the 150 µV limit; the noise fault is still diagnosed). I did not debug ngspice's internals. The tests therefore treat noise with a 30 % tolerance when the major ngspice version differs from the golden's, and the dashboard shows whatever the installed ngspice produces. Treat the absolute noise numbers as ngspice-version dependent and illustrative.
+
 ## What this does NOT verify
 
 * Agreement with real silicon or any real op-amp/ADC: no such data was used.

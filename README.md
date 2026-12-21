@@ -131,6 +131,7 @@ scripts/           golden, mutation, diagrams, netlist export
 ## Limitations
 
 * Level-1 MOSFETs: no velocity saturation, no mismatch/process/temperature corners, no layout parasitics. Nominal offset is ≈ 0 only because the circuit is perfectly symmetric (no Monte Carlo); a real op-amp would show mV-level random offset.
+* **Noise depends on the ngspice version**: committed numbers use ngspice 42 (output noise 39.7 µVrms); ngspice 44.2 (CI, Streamlit Cloud) gives 32.0 µVrms because it does not apply the level-1 flicker term. See docs/VERIFICATION.md.
 * The flicker-noise coefficient is scaled by the author to give a plausible few-kHz 1/f corner (ngspice level-1 flicker scaling differs from typical foundry KF values). Noise numbers are illustrative.
 * ngspice `.tran` is noiseless. Analog noise enters the system ENOB by adding Gaussian samples with the rms from the `.noise` analysis (white-noise approximation).
 * The ADC is behavioral: capacitor mismatch (1 %), noise (0.25 LSB) and the fault magnitudes are assumptions, not extracted data. No sampling switch, kickback, settling, jitter or comparator metastability.
