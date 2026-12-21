@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/shahdmoh205-dotcom/analogscope/actions/workflows/ci.yml/badge.svg)](https://github.com/shahdmoh205-dotcom/analogscope/actions/workflows/ci.yml)
 
-**Live demo:** https://analogscope.streamlit.app  |  **Code:** https://github.com/shahdmoh205-dotcom/analogscope
+**Live demo:** https://signal-scope-lab.streamlit.app  |  **Code:** https://github.com/shahdmoh205-dotcom/analogscope
 
 AnalogScope is a compact, reproducible **simulation-based validation** workflow for a sensing signal chain:
 a transistor-level CMOS **sense amplifier + 2nd-order anti-alias filter** simulated in **ngspice**, followed by a

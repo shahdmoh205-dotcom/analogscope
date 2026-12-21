@@ -4,7 +4,7 @@ Every number below comes from `make test`, `make mutation`, `make report` and `m
 
 ## One-line project entry
 
-**AnalogScope: Automated Analog & Mixed-Signal Characterization Lab** (Python, ngspice, Streamlit, MATLAB/Octave) | GitHub: https://github.com/shahdmoh205-dotcom/analogscope | Live demo: https://analogscope.streamlit.app
+**AnalogScope: Automated Analog & Mixed-Signal Characterization Lab** (Python, ngspice, Streamlit, MATLAB/Octave) | GitHub: https://github.com/shahdmoh205-dotcom/analogscope | Live demo: https://signal-scope-lab.streamlit.app
 
 ## Bullets (pick 3-4)
 
