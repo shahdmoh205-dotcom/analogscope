@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ngspice
+        run: sudo apt-get update && sudo apt-get install -y ngspice
+      - run: pip install -r requirements.txt pytest
+      - name: Unit, methodology, fault and regression tests
+        run: pytest -q
+      - name: Mutation check (seeded bugs must be caught)
+        run: python scripts/mutation_check.py
+
+  octave-crosscheck:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ngspice octave
+      - run: pip install -r requirements.txt
+      - name: Regenerate reports (real ngspice run)
+        run: python -m analogscope.report reports
+      - name: MATLAB scripts executed in GNU Octave
+        run: cd matlab && octave-cli --no-gui --quiet --eval run_all

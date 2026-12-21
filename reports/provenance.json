@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-12-21 14:59:04Z",
+  "ngspice": "42",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "openpyxl": "3.1.5",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "disclaimer": "SIMULATION-BASED VALIDATION PROJECT. All numbers come from ngspice transient/AC/DC/noise simulations of a generic level-1 MOSFET circuit and from a NumPy behavioral ADC model. No measured silicon and no laboratory hardware were used. Specifications are project-defined and are not SolarEdge requirements."
+}

@@ -1,0 +1,12 @@
+[killed  ] SAR comparator threshold shifted by 0.5 LSB  -> tests/test_adc_model.py::test_ideal_adc_is_a_floor_quantizer
+[killed  ] DNL normalised to max instead of mean  -> tests/test_adc_model.py::test_known_dnl_profile_is_recovered_analytically
+[killed  ] INL end-point correction removed  -> tests/test_regression.py::test_behavioral_adc_results_are_bit_exact
+[killed  ] missing-code detector disabled  -> tests/test_adc_model.py::test_missing_codes_counted_equal_to_unseen_codes
+[killed  ] ENOB amplitude correction dropped  -> tests/test_adc_model.py::test_enob_is_amplitude_corrected
+[killed  ] harmonics not separated from noise  -> tests/test_adc_model.py::test_dsp_known_noise_and_harmonic
+[killed  ] -3 dB search uses -6 dB  -> tests/test_faults.py::test_each_scenario_is_diagnosed_correctly[nominal]
+[killed  ] offset not input-referred (divide by gain removed)  -> tests/test_faults.py::test_fault_effects_have_expected_direction_and_size
+[killed  ] noise integration band lower edge 10 Hz -> 10 kHz  -> tests/test_regression.py::test_nominal_metrics_match_golden
+[killed  ] analog-noise diagnosis rule disabled  -> tests/test_faults.py::test_each_scenario_is_diagnosed_correctly[analog_noise]
+
+10/10 mutants killed

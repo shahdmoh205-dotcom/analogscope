@@ -1,0 +1,18 @@
+# Executed in GNU Octave 8.4.0 on 2026-12-21 - NOT executed in MATLAB
+# command: cd matlab && octave-cli --no-gui --quiet --eval run_all
+--- frequency response (recomputed from CSV) ---
+gain @1kHz : 4.9990 V/V   (python 4.9990)
+f-3dB      : 107203.9 Hz    (python 107203.9)
+atten 500k : 28.79 dB    (python 28.79)
+max relative difference: 0.00e+00
+--- ADC static (recomputed from histogram CSV) ---
+max|DNL| 0.2027 LSB, max|INL| 0.1819 LSB, missing codes 0
+max |matlab-python| difference: DNL 0.00e+00, INL 0.00e+00 LSB
+--- ADC dynamic (recomputed from code CSV) ---
+SNR   46.954 dB (python 46.954)
+SINAD 46.890 dB (python 46.890)
+THD   -65.251 dB (python -65.251)
+ENOB  7.581 bit (python 7.581)
+max abs difference: 1.34e-10
+
+ALL MATLAB/Octave cross-checks agree with Python.

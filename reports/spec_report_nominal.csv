@@ -1,0 +1,18 @@
+Block,Parameter,Key,Measured,Unit,Limit,Result,Note
+Analog,Closed-loop gain @1 kHz,gain_ac_1k_vv,4.998994474035836,V/V,4.9 … 5.1,PASS,5.00 ±2 %
+Analog,Input-referred offset,offset_in_mv,0.00808569150936535,mV,-2 … 2,PASS,≈ 1 ADC LSB after the gain of 5
+Analog,-3 dB bandwidth,bw_3db_hz,107203.87420884696,Hz,80000 … 120000,PASS,"anti-alias filter, f0 ≈ 100 kHz"
+Analog,Attenuation @500 kHz (fs/2),atten_500k_db,28.792058504197826,dB,≥ 25,PASS,anti-aliasing for fs = 1 MS/s
+Analog,Output noise 10 Hz–1 MHz,noise_out_uvrms,39.722445619805846,µVrms,≤ 150,PASS,≪ ADC input noise (0.25 LSB ≈ 2.4 mV)
+Analog,Linear output range - low end,vout_lin_min_v,0.028739283,V,≤ 0.25,PASS,must reach ADC bottom with margin
+Analog,Linear output range - high end,vout_lin_max_v,2.59977949,V,≥ 2.25,PASS,must reach ADC top with margin
+Analog,Op-amp phase margin (unity feedback),opamp_phase_margin_deg,88.1869333233558,deg,≥ 60,PASS,stability margin
+ADC,max |DNL|,dnl_max_lsb,0.20269958645287267,LSB,≤ 0.5,PASS,code-density test
+ADC,max |INL| (end-point),inl_max_lsb,0.18186193248773402,LSB,≤ 0.5,PASS,from DNL accumulation
+ADC,Missing codes,missing_codes,0.0,count,≤ 0,PASS,must be zero
+ADC,Offset error,adc_offset_lsb,0.09255126745350323,LSB,-1 … 1,PASS,mean-code line fit
+ADC,Gain error,adc_gain_error_pct,-0.09542506707108656,%,-2 … 2,PASS,mean-code line fit
+ADC,"SNR (coherent sine, harmonics excluded)",snr_db,46.95407452849313,dB,≥ 45,PASS,"-0.5 dBFS, N=4096"
+ADC,SINAD,sinad_db,46.89026991528155,dB,≥ 43.9,PASS,≙ ENOB 7.0
+ADC,ENOB,enob,7.580819477814916,bit,≥ 7,PASS,"from SINAD, amplitude-corrected"
+System,End-to-end ENOB (amp+filter+ADC),chain_enob,7.6105775957763635,bit,≥ 6.5,PASS,0.2 V input @ 32.7 kHz

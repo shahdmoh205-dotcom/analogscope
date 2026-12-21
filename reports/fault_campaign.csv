@@ -1,0 +1,10 @@
+scenario,title,injected_fault_id,diagnosed,correct,spec_fails,failed_specs,evidence
+nominal,Nominal (healthy),none,none,True,0,,
+amp_gain,Amplifier gain error,AMP_GAIN,AMP_GAIN,True,1,gain_ac_1k_vv,Closed-loop gain @1 kHz = 5.399 V/V (limit 4.9 … 5.1)
+amp_offset,Amplifier input offset,AMP_OFFSET,AMP_OFFSET,True,1,offset_in_mv,Input-referred offset = 10.01 mV (limit -2 … 2)
+analog_noise,Excess analog noise,ANALOG_NOISE,ANALOG_NOISE,True,1,noise_out_uvrms,Output noise 10 Hz–1 MHz = 318.3 µVrms (limit ≤ 150)
+filter_bw,Filter bandwidth drift,FILTER_BW,FILTER_BW,True,1,bw_3db_hz,-3 dB bandwidth = 6.745e+04 Hz (limit 80000 … 120000)
+adc_missing,ADC missing codes,ADC_MISSING_CODES,ADC_MISSING_CODES,True,5,"dnl_max_lsb,inl_max_lsb,missing_codes,sinad_db,enob",Missing codes = 2 count (limit ≤ 0); max |DNL| = 1 LSB (limit ≤ 0.5)
+adc_ref,ADC reference-voltage error,ADC_REF_GAIN,ADC_REF_GAIN,True,3,"adc_gain_error_pct,sinad_db,enob",Gain error = 6.283 % (limit -2 … 2)
+adc_noise,Excessive ADC noise,ADC_NOISE,ADC_NOISE,True,4,"snr_db,sinad_db,enob,chain_enob","SNR (coherent sine, harmonics excluded) = 36.91 dB (limit ≥ 45); ENOB = 5.92 bit (limit ≥ 7)"
+adc_offset,ADC offset error,ADC_OFFSET,ADC_OFFSET,True,1,adc_offset_lsb,Offset error = 4.088 LSB (limit -1 … 1)
