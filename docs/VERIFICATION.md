@@ -1,13 +1,13 @@
 # Verification: what is tested, what the tests do and do not prove
 
-Raw logs: [`test_results.txt`](test_results.txt) (40 passed), [`mutation_results.txt`](mutation_results.txt) (10/10 killed), [`../matlab/octave_run_log.txt`](../matlab/octave_run_log.txt).
+Raw logs: [`test_results.txt`](test_results.txt) (41 passed), [`mutation_results.txt`](mutation_results.txt) (10/10 killed), [`../matlab/octave_run_log.txt`](../matlab/octave_run_log.txt).
 
-## Test suite (40 tests, `make test`, ≈ 9 s)
+## Test suite (41 tests, `make test`, ≈ 9 s)
 
 | File | Tests | What it checks |
 |---|---:|---|
 | `test_adc_model.py` | 11 | Ideal ADC = floor quantizer and clips; ideal DNL/INL ≈ 0; **ideal SNR within 0.7 dB of 6.02N + 1.76 − 0.5 dB and ENOB 8.0 ± 0.1**; DSP recovers a known 40 dB SNR (±0.6 dB) and a known −40 dB 3rd harmonic (±0.05 dB); coherence helper; missing-code count equals an independent "codes never produced" count; reference error → gain error 5.26 %; offset of 3 LSB measured as 3.0 ± 0.05; noise of 1 LSB lowers SNR by the predicted 11.1 dB (±0.8); **known DNL profile from a +0.5 LSB MSB weight error recovered analytically** (DNL(127) = +0.5, INL ≈ ±0.25); **ENOB invariant with amplitude** (−6 dBFS → 8.0 ± 0.15) |
-| `test_spice_methodology.py` | 5 | **Analytic circuits through the real ngspice runner**: RC low-pass AC vs. 1/(1+jf/fc) (error < 1e-4) and its −3 dB point; resistive divider DC (1e-9); **thermal noise of a 5 kΩ node vs. √(4kTR) within 2 %**; noise integrator vs. closed form; runner raises on a broken netlist |
+| `test_spice_methodology.py` | 6 | **Analytic circuits through the real ngspice runner**: RC low-pass AC vs. 1/(1+jf/fc) (error < 1e-4) and its −3 dB point; resistive divider DC (1e-9); **thermal noise of a 5 kΩ node vs. √(4kTR) within 2 %**; noise integrator vs. closed form; 1/f band edge (analytic, catches the ngspice-44 noise gap); runner raises on a broken netlist |
 | `test_frontend.py` | 7 | Gain 5.0 ± 0.5 % and AC = DC gain; roll-off 34 … 45 dB at 1 MHz, no peaking, BW vs. analytic SK f0 ± 8 %; phase margins > 60°; linear range covers the ADC window and clips at the 3.3 V supply; **transient amplitude equals AC gain × input (2 %)**; noise plausibility (1/f present, white floor); nominal passes every spec and diagnoses nothing |
 | `test_faults.py` | 12 | Each of 9 scenarios diagnosed correctly; each fault moves its metric by the expected amount; `diagnose()` depends only on the metric dict; no false positives on nominal |
 | `test_regression.py` | 2 | Nominal metrics vs. committed golden JSON (tolerances 2 % generally, 5 % for noise, absolute for offset); behavioral ADC results bit-exact |

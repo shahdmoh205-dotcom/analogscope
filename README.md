@@ -92,7 +92,7 @@ Op-amp X1 (NMOS-input two-stage Miller, gain 1 + R2/R1 = 5) → Sallen-Key low-p
 ```bash
 sudo apt install ngspice            # or use the preinstalled one
 pip install -r requirements.txt -r requirements-dev.txt
-make test        # 40 tests: theory checks, analytic SPICE circuits, faults, golden regression, reports
+make test        # 41 tests: theory checks, analytic SPICE circuits, faults, golden regression, reports
 make mutation    # 10 seeded bugs -> all 10 caught
 make report      # re-simulate everything; rewrites reports/ (CSV, Excel, Markdown, PNG)
 make octave      # MATLAB scripts executed in GNU Octave and compared with Python
@@ -118,7 +118,7 @@ They re-implement the same algorithms, so their agreement with Python checks the
 analogscope/    circuits.py (netlists) spice.py (ngspice runner) analog_char.py adc.py (behavioral)
                 adc_char.py dsp.py specs.py faults.py pipeline.py report.py plots.py
 streamlit_app.py   dashboard           netlists/   standalone .cir files
-tests/             40 tests + golden   matlab/      3 analysis scripts + run log (Octave)
+tests/             41 tests + golden   matlab/      3 analysis scripts + run log (Octave)
 reports/           generated results   docs/        architecture, lab procedures, verification, CV, interview, exercises
 scripts/           golden, mutation, diagrams, netlist export
 ```

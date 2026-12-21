@@ -3,7 +3,7 @@
 > Preparation material, **drafted by the AI**. It is not a record of anything you have done. Read it, check the claims against the code and rewrite the answers in your own words. Numbers are from the committed run (`reports/`).
 
 ## A. The project in 30 seconds
-"AnalogScope is a simulation-based validation lab. A transistor-level sense amplifier and Sallen-Key filter run in ngspice; an 8-bit SAR ADC is a behavioral Python model. Python automates the measurements I'd do on a bench (gain, offset, bandwidth, noise, clipping, INL/DNL, missing codes, SNR/SINAD/ENOB), checks them against my own illustrative specs, injects faults, and diagnoses them from the measurements alone. 40 tests plus seeded-bug checks. It's all simulation: generic level-1 models, no silicon, no lab."
+"AnalogScope is a simulation-based validation lab. A transistor-level sense amplifier and Sallen-Key filter run in ngspice; an 8-bit SAR ADC is a behavioral Python model. Python automates the measurements I'd do on a bench (gain, offset, bandwidth, noise, clipping, INL/DNL, missing codes, SNR/SINAD/ENOB), checks them against my own illustrative specs, injects faults, and diagnoses them from the measurements alone. 41 tests plus seeded-bug checks. It's all simulation: generic level-1 models, no silicon, no lab."
 
 ## B. Design and circuits
 1. **Why a two-stage Miller op-amp?** Gain: first stage gm1·(ro2‖ro4) ≈ 290 (hand, level-1 numbers) × second stage gm6·(ro6‖ro7) ≈ 120 (unloaded) → ≈ 91 dB by hand vs. 92.6 dB simulated (5 pF test load). With a resistive load such as the feedback network the second-stage gain, and so the total, is much lower. At G = 5 the simulated closed-loop gain error is 0.02 %. Miller capacitance Cc = 20 pF moves the dominant pole: UGF = gm1/(2π Cc) ≈ 4.2 MHz.

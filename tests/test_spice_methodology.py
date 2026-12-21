@@ -72,3 +72,16 @@ def test_runner_reports_ngspice_errors():
     from analogscope.spice import NgspiceError
     with pytest.raises(NgspiceError):
         run_ngspice("broken\nR1 a\n.control\nop\n.endc\n.end\n")
+
+
+def test_noise_band_includes_low_frequency_flicker_analytically():
+    """Pink+white density a*sqrt(1+fc/f): the 10 Hz-1 MHz rms must include the 1/f part (analytic, ngspice-free)."""
+    import numpy as np
+    from analogscope.analog_char import measure_noise
+    from analogscope.circuits import AnalogParams
+    a, fc = 10e-9, 1e5
+    f = np.logspace(0, 7, 400)
+    s = a * np.sqrt(1 + fc / f)
+    m, _ = measure_noise(AnalogParams(), ns={"f": f, "onoise": s, "inoise": s})
+    expected = a * np.sqrt((1e6 - 10) + fc * np.log(1e6 / 10)) * 1e6   # uVrms
+    assert m["noise_out_uvrms"] == pytest.approx(expected, rel=0.02)
